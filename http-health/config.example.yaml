@@ -1,0 +1,16 @@
+agent_id: example-health-probe   # MUST contain 'probe' so the aggregator picks it up
+project_id: example              # vianow project slug
+
+endpoints:
+  - name: api-health
+    url: https://example.com/health
+    expected_status: 200
+    expect_json: true
+    must_contain: [status, version]
+    max_latency_ms: 1500
+
+  - name: marketing-home
+    url: https://example.com/
+    expected_status: 200
+    expect_json: false
+    max_latency_ms: 3000

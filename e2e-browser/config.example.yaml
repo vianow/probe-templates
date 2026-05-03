@@ -1,0 +1,21 @@
+agent_id: example-flow-probe
+project_id: example
+gsd_browser_bin: /usr/local/bin/gsd-browser
+
+# Steps run in order. Each step is one gsd-browser invocation.
+steps:
+  - name: open-home
+    url: https://example.com/
+    wait_for: "h1"            # CSS selector
+    assert_text: "Welcome"    # substring of the matched element
+
+  - name: click-pricing
+    click: "a[href='/pricing']"
+    wait_for: "[data-testid='price-table']"
+    assert_text: "€"
+
+  - name: scroll-to-faq
+    scroll_to: "#faq"
+    wait_for: "details"
+
+screenshot_each_step: true

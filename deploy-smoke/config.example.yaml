@@ -1,0 +1,29 @@
+agent_id: example-deploy-probe
+project_id: example
+
+http_checks:
+  - name: api-version
+    url: https://api.example.com/version
+    expected_status: 200
+    must_contain: ["build_id"]
+
+  - name: marketing-home
+    url: https://example.com/
+    expected_status: 200
+
+# Optional Postgres checks. The probe uses BF_DATABASE_URL or DATABASE_URL
+# from the env, so credentials never live in this YAML. Each check passes
+# when the query returns a row whose first column equals `expect`.
+db_checks:
+  - name: projects-not-empty
+    sql: SELECT COUNT(*) > 0 FROM projects
+    expect: true
+
+  - name: latest-migration-applied
+    sql: SELECT EXISTS (SELECT 1 FROM schema_migrations WHERE version = '20260425_v3_layers')
+    expect: true
+
+# Optional: when --expected-commit is passed, the probe verifies the
+# project's deployed-version endpoint returns that exact SHA.
+expected_commit_endpoint: https://api.example.com/version
+expected_commit_jsonpath: build_id
